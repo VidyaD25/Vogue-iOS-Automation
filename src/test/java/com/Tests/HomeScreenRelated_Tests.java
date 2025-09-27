@@ -16,6 +16,7 @@ public class HomeScreenRelated_Tests extends Baseclass {
     LandingAndSignInScreen landingAndSignInScreen;
     String commentText = "Hi Convo!";
 
+
     @BeforeMethod
     public void initialize() {
         landingAndSignInScreen = new LandingAndSignInScreen();
@@ -122,8 +123,8 @@ public class HomeScreenRelated_Tests extends Baseclass {
     }
 
     //The reason this test method has so many testcases covered is dependency of the testcases on the results screen after playing Quiz.
-    @FrameworkAnnotation(author = "Shivumuni", category = {CategoryType.SMOKE})
-    @Test(priority = 15, description = "VD_TC_453_456_438_410_437_422_425_426_427_428_429_518 - Verify user can able to play all the question one after another till the last slide of the question and SHARE page")
+    @FrameworkAnnotation(author = "Shivumuni, Satish", category = {CategoryType.SMOKE})
+    @Test(priority = 15, description = "VD_TC_453_456_438_404_406_407_454_410_437_422_425_426_427_428_429_518 - Verify user can able to play all the question one after another till the last slide of the question and SHARE page")
     public void verifyPlayingQuizAndShareOptionsAndQuizResultsPageAndDifficultyLevel() {
         landingAndSignInScreen.signInFlow(Credentials.subscribedUsername, Credentials.subscribedPassword);
         homeScreen.validatePlayingQuiz();                         //VD_TC_456, VD-TC-407, VD-TC-438, VD-TC-453, VD-TC-454, VD-TC-404, VD-TC-406
@@ -137,7 +138,7 @@ public class HomeScreenRelated_Tests extends Baseclass {
     }
 
     @FrameworkAnnotation(author = "Vidya", category = {CategoryType.SMOKE})
-//    @Test(priority = 16, description = "VD-TC-337 -> Verify Group Chat Functionality")
+    @Test(priority = 16, description = "VD-TC-337 -> Verify Group Chat Functionality")
     public void VerifyGroupChat() {
         landingAndSignInScreen.signInFlow(Credentials.subscribedUsername, Credentials.subscribedPassword);
         homeScreen.navigateToGroupChat();
@@ -145,7 +146,7 @@ public class HomeScreenRelated_Tests extends Baseclass {
     }
 
     @FrameworkAnnotation(author = "Vidya", category = {CategoryType.SMOKE})
-//    @Test(priority = 17, description = "VD-TC-343 -> Verify adding a comment in Group Chat")
+    @Test(priority = 17, description = "VD-TC-343 -> Verify adding a comment in Group Chat")
     public void VD_TC_343_validateCommentingInGroupChat() {
         landingAndSignInScreen.signInFlow(Credentials.subscribedUsername, Credentials.subscribedPassword);
         homeScreen.navigateToGroupChat();
@@ -153,7 +154,7 @@ public class HomeScreenRelated_Tests extends Baseclass {
     }
 
     @FrameworkAnnotation(author = "Vidya", category = {CategoryType.SMOKE})
-//    @Test(priority = 18, description = "VD-TC-345 -> Verify REPORTING IN GROUP CHAT")
+    @Test(priority = 18, description = "VD-TC-345 -> Verify REPORTING IN GROUP CHAT")
     public void VD_TC_345_verifyReportCommentInGroupChat() {
         landingAndSignInScreen.signInFlow(Credentials.subscribedUsername, Credentials.subscribedPassword);
         homeScreen.navigateToGroupChat();
@@ -162,7 +163,7 @@ public class HomeScreenRelated_Tests extends Baseclass {
     }
 
     @FrameworkAnnotation(author = "Vidya", category = {CategoryType.SMOKE})
-//    @Test(priority = 19, description = "VD-TC-346 -> Verify multiple options are displayed for REPORTING Options")
+    @Test(priority = 19, description = "VD-TC-346 -> Verify multiple options are displayed for REPORTING Options")
     public void VD_TC_346_verifyReportOptionsForComments() {
         landingAndSignInScreen.signInFlow(Credentials.subscribedUsername, Credentials.subscribedPassword);
         homeScreen.navigateToGroupChat();
@@ -172,7 +173,7 @@ public class HomeScreenRelated_Tests extends Baseclass {
     }
 
     @FrameworkAnnotation(author = "Vidya", category = {CategoryType.SMOKE})
-//    @Test(priority = 20, description = "VD-TC-347 -> Verify the display of REPORTING Options  1.INAPPROPRIATE OF ILLEGAL COMMENT 2. INFRINGES COPYRIGHT")
+    @Test(priority = 20, description = "VD-TC-347 -> Verify the display of REPORTING Options  1.INAPPROPRIATE OF ILLEGAL COMMENT 2. INFRINGES COPYRIGHT")
     public void VD_TC_347_verifyReportOption() {
         landingAndSignInScreen.signInFlow(Credentials.subscribedUsername, Credentials.subscribedPassword);
         homeScreen.navigateToGroupChat();
@@ -182,7 +183,7 @@ public class HomeScreenRelated_Tests extends Baseclass {
     }
 
     @FrameworkAnnotation(author = "Vidya", category = {CategoryType.SMOKE})
-//    @Test(priority = 21, description = "VD-TC-348 -> Verify reporting a comment navigates to external platform")
+    @Test(priority = 21, description = "VD-TC-348 -> Verify reporting a comment navigates to external platform")
     public void VD_TC_348_reportAComment() {
         landingAndSignInScreen.signInFlow(Credentials.subscribedUsername, Credentials.subscribedPassword);
         homeScreen.navigateToGroupChat();
@@ -194,16 +195,16 @@ public class HomeScreenRelated_Tests extends Baseclass {
     }
 
     @FrameworkAnnotation(author = "Maruthu", category = {CategoryType.SMOKE})
-//    @Test(priority = 22, description = "VD_TC_344-Verify when user click on comment section and with writing anything & click on done keyboard should get hide")
-    public void VD_TC_344_validateCommentingInGroupChat() {
+    @Test(priority = 22, description = "VD_TC_344_Verify when user click on comment section and with writing anything & click on done keyboard should get hide")
+    public void validateCommentingInGroupChat() {
         landingAndSignInScreen.signInFlow(Credentials.subscribedUsername, Credentials.subscribedPassword);
-        homeScreen.navigateToGroupChat();
-        homeScreen.postCommentInGroupChat(commentText);
+        homeScreen.postCommentInGroupChat();
     }
 
     @FrameworkAnnotation(author = "Maruthu", category = {CategoryType.SMOKE})
-//    @Test(priority = 23, description = "VD_TC_260-Posts landing UI for author")
-    public void VD_TC_260_validateIconsOnContributorePage() {
+    @Test(priority = 23, description = "VD_TC_260-Posts landing UI for author")
+    public void validateIconsOnContributorePage() {
+        landingAndSignInScreen.signInFlow(Credentials.contributorUsername,Credentials.contributorPassword);
         homeScreen.validateAllFollwingPostTab();
     }
 

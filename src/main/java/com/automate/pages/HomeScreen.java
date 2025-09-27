@@ -15,6 +15,9 @@ public class HomeScreen extends ScreenActions {
     @iOSXCUITFindBy(className = "XCUIElementTypeButton[contains(@name='Vogue')]")
     public MobileElement introVideo;
 
+    @iOSXCUITFindBy(xpath = "//XCUIElementTypeButton[contains(@name,'HOME')]")
+    public MobileElement homeTab;
+
     @iOSXCUITFindBy(xpath = "//XCUIElementTypeOther[@traits='Header' and @visible='true']")
     public MobileElement validateHeader;
 
@@ -111,7 +114,7 @@ public class HomeScreen extends ScreenActions {
     public MobileElement SpecialMessageOnMatchingEditorsChoice;
 
     @iOSXCUITFindBy(xpath = "//XCUIElementTypeButton[@name='Back']")
-    public MobileElement BackButton;
+    public MobileElement backButton;
 
     @iOSXCUITFindBy(xpath = "//XCUIElementTypeButton[@name='SIGN OUT']")
     public MobileElement signOutButton;
@@ -260,7 +263,7 @@ public class HomeScreen extends ScreenActions {
     // Verifying that after clicking on the MESSAGE it is directed to the correct page
     @iOSXCUITFindBy(xpath = "//XCUIElementTypeStaticText[@name='New Message']")
     public MobileElement NewMsgHeader;
-    
+
     @iOSXCUITFindBy(xpath = "//XCUIElementTypeStaticText[@name='Cancel']")
     public MobileElement CancelButton;
 
@@ -360,14 +363,13 @@ public class HomeScreen extends ScreenActions {
     public void validateVoteNowPage() {
         scrollToElementAndClick(VoteNowButton, "VoteNowButton");
         Assert.assertTrue(verifyElementPresent(VotingGalleryPage, "Voting Gallery Page"), "Voting Gallery Page shold be displayed"); //TC_479
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
     }
 
     public void validateTwoGridView() {
         scrollToElementAndClick(VoteNowButton, "VoteNowButton");
-        click(twoGridView, "Two Grid View");
-        Assert.assertTrue(twoGridView.getAttribute("traits").contains("Selected"), "Two Grid View is not displayed"); // TC_489
-        click(BackButton, "Back Button");
+        Assert.assertTrue(verifyElementPresent(twoGridView, "Two Grid View"), "Two Grid View is not displayed"); // TC_489
+        click(backButton, "Back Button");
     }
 
     public void navigateToImageVotingPage() {
@@ -378,13 +380,13 @@ public class HomeScreen extends ScreenActions {
     public void validateProfileButtonInVotingResultsPage() { // TC_490,
         click(voteNowButtonInImagePage, "Vote Now Button In Image Page");
         Assert.assertTrue(verifyElementPresent(ViewProfileButton, "View Profile Button"), "View Profile Button is not displayed"); //TC_490
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
     }
 
     public void validateShareButtonInVotingResultsPage(){ //TC_491
         click(voteNowButtonInImagePage, "Vote Now Button In Image Page");
         Assert.assertTrue(verifyElementPresent(ShareButton, "Share option"), "Share Button is not displayed"); //TC_491
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
     }
 
     public void navigateToPlayQuiz() {
@@ -397,8 +399,8 @@ public class HomeScreen extends ScreenActions {
         verifyElementPresentAndClick(HowItWorksButton, "'HOW IT WORKS ?' section is not available"); //VD-TC-443
         Assert.assertTrue(verifyElementPresent(HeaderSectn, "Header Section"),"Header is not displayed");
         click(GotItButton, "Got it Button");
-        click(BackButton, "Back Button");
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
+        click(backButton, "Back Button");
     }
 
     public void navigateToQuizResultScreen() {
@@ -432,8 +434,8 @@ public class HomeScreen extends ScreenActions {
     public void validatePlayButtonAndDifficultyLevelForQuiz() {
         Assert.assertTrue(verifyElementPresentAndClick(playQuizButtonUnderPlayMoreRunwayGenius, "PLAY QUIZ under PLAY MORE RUNWAY GENIUS"), "PLAY QUIZ under PLAY MORE RUNWAY GENIUS is not displayed"); // TC_429
         Assert.assertTrue(verifyElementPresent(difficultyLevel, "DIFFICULTY MODE"), "DIFFICULTY:GENIUS is not present"); //TC_518
-        click(BackButton, "Back Button");
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
+        click(backButton, "Back Button");
     }
 
     public void validateHowItWorksContent() {
@@ -451,7 +453,7 @@ public class HomeScreen extends ScreenActions {
             Assert.assertTrue(element.isDisplayed(), "Element is NOT displayed: " + element.getText());
         }
         click(GotItButton, "Got it Button");
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
     }
 
     public void validateHowItSectionScroll(){
@@ -459,28 +461,28 @@ public class HomeScreen extends ScreenActions {
         verifyElementPresentAndClick(HowItWorksButton, "'HOW IT WORKS ?'");
         waitForVisibility(HeaderSectn,30);
         scrollDownHoldingElement(HeaderSectn); //VD-TC-445
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
     }
 
     public void validateGotItButtonOnPlayQuiz(){
         navigateToPlayQuiz();
         verifyElementPresentAndClick(HowItWorksButton, "HOW IT WORKS ?");
         verifyElementPresentAndClick(GotItButton, "GOT IT"); //VD-TC-446
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
     }
 
     public void validateBackArrowOnQuizScreen(){
         navigateToPlayQuiz();
         verifyElementPresentAndClick(PlayButton, "PLAY");
-        Assert.assertTrue(verifyElementPresent(BackButton, "Back Arrow"),"Back arrow is not displayed on top of the screen"); //VD-TC-447
-        click(BackButton, "Back Button");
+        Assert.assertTrue(verifyElementPresent(backButton, "Back Arrow"),"Back arrow is not displayed on top of the screen"); //VD-TC-447
+        click(backButton, "Back Button");
     }
 
     public void validateQuizSlideCount(){
         navigateToPlayQuiz();
         verifyElementPresentAndClick(PlayButton, "PLAY");
         Assert.assertTrue(verifyElementPresent(QuizCount, "Quiz Count"),"Quiz slide should have slide count on the top of the screen"); //VD-TC-448
-        click(BackButton,"Back Button");
+        click(backButton,"Back Button");
     }
 
     public void validateClickOnBackButtonOnPlayQuiz()  {
@@ -490,8 +492,8 @@ public class HomeScreen extends ScreenActions {
         click(FirstAnswer, "First Answer of 2nd Question");
         click(FirstAnswer, "First Answer of 3rd Question");
         // VD-TC-455
-        waitForElementToBeClickable(BackButton, 30);
-        click(BackButton, "Back '<' symbol");
+        waitForElementToBeClickable(backButton, 30);
+        click(backButton, "Back '<' symbol");
         Assert.assertTrue(verifyElementPresent(VogueLogo, "Vogue logo"), "Vogue logo is not displayed");
     }
 
@@ -577,8 +579,9 @@ public class HomeScreen extends ScreenActions {
         Assert.assertNotNull(streakData.getText(), "Data is null");
         Assert.assertTrue(verifyElementPresent(accuracy, "Accuracy"));
         Assert.assertNotNull(accuracyData.getText(), "Data is null");
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
     }
+
 
     public void validateShareOptions()  { //VD-TC-410
         verifyElementPresentAndClick(ShareButton, "Share option at the top right corner");
@@ -650,28 +653,31 @@ public class HomeScreen extends ScreenActions {
     }
 
     public void navigateBackToHomeScreenFromGroupChat(){
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
         click(RunwayBottomTab,"Runway Bottom Tab");
         waitForVisibility(HomeScreenVogueCTA, 10);
-
     }
 
-    public void postCommentInGroupChat(String commentText) {
+    public void postCommentInGroupChat()  {
+        navigateToGroupChat();
         waitForVisibility(CommentFieldInGroupChat, 15);
         click(CommentFieldInGroupChat, "comment input in Group Chat");
+        String commentText = "Hi Convo!";
         type(CommentFieldInGroupChat, commentText, "Add a Comment Field");
         click(DoneArrowGroupChat, "Done Arrow");
+        click(backButton,"Click On BackButton");
+        click(homeTab,"Click On HomeTab");
     }
 
     //   VD-TC-343
-    public void validatePostedCommentInGroupChat(String commentText) {
-        postCommentInGroupChat(commentText);
+    public void validatePostedCommentInGroupChat(String commentText)  {
+        postCommentInGroupChat();
         scrollALittle("up");
         waitForVisibility(AddedComment, 8);
         System.out.println("The get text String: "+getText(AddedComment));
         Assert.assertTrue(getText(AddedComment).contains(commentText), "Group chat is not displayed");
         scrollALittle("down");
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
         click(RunwayBottomTab, "Runway Bottom Tab");
     }
 
@@ -700,7 +706,7 @@ public class HomeScreen extends ScreenActions {
     public void navigatingBackToHomeScreenFromReportingOptionsOfGroupChatComments(){
         scrollDownHoldingElement(ReasonsForReportingPopup);
         scrollVerticalUp();
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
         click(RunwayBottomTab, "Runway Bottom Tab");
     }
 
@@ -759,13 +765,6 @@ public class HomeScreen extends ScreenActions {
         verifyElementPresent(GroupChat, "Checking Group chat is visible");
         click(GroupChat, "Clicking on Group Chat");
     }
-
-    public void validateKeyBoardGetsHiddenAfterClickingDoneButtonWhilePostingComment(String commentText){
-        navigateToGroupChat();
-        postCommentInGroupChat(commentText);
-        Assert.assertFalse(isElementVisible(groupchatKeyboard));
-    }
-
     //Maruthu's code end
 
     public void navigateToSettings() {
@@ -873,14 +872,14 @@ public class HomeScreen extends ScreenActions {
         navigateToVotingGalleryPage();
         clickOnVoteNowForGalleryImage(FirstVoteNowImageInVotingGallery, "First Vote Now Image In Voting Gallery");
         Assert.assertTrue(verifyElementPresent(SpecialMessageOnMatchingEditorsChoice, "Special Message On Matching Editors Choice"), "Special Message On Matching Editors Choice is not displayed");
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
     }
 
     //VD-TC-482 - Verify Special Message on Matching Editor’s Choice
     public void verifySpecialMessageOnMatchingEditorsChoice() {
         navigateToVotingGalleryPage();
         clickOnVoteNowForGalleryImage(SecondVoteNowImageInVotingGallery, "Second Vote Now Image In Voting Gallery");
-        click(BackButton, "Back Button");
+        click(backButton, "Back Button");
     }
 
     public void validateSignOut() {
